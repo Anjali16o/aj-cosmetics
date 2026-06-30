@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AJ Cosmetics | Organic Luxury Cosmetics & Skin Care</title>
+  
+  <!-- Meta Tags for SEO -->
+  <meta name="description" content="AJ Cosmetics offers a premium boutique experience featuring organic, cruelty-free lipsticks, nourishing moisturizers, anti-aging serums, and foundations crafted for natural radiance.">
+  <meta name="keywords" content="AJ Cosmetics, organic makeup, luxury beauty, natural lipsticks, skincare serums, vegan cosmetics, cruelty free makeup">
+  
+  <!-- FontAwesome Icon Set -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom Styling File -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header id="header">
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <a href="#/home" class="logo">AJ <span>Cosmetics</span></a>
+
+      <nav class="nav-links" id="nav-links">
+        <li><a href="#/home" class="active">Home</a></li>
+        <li><a href="#/shop">Shop</a></li>
+        <li><a href="#/about">About Us</a></li>
+        <li><a href="#/contact">Contact</a></li>
+      </nav>
+
+      <div class="nav-icons">
+        <!-- Theme Toggle -->
+        <button class="nav-icon-btn" id="theme-toggle" onclick="app.toggleTheme()" aria-label="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Wishlist Toggle Trigger -->
+        <button class="nav-icon-btn" onclick="app.openWishlistDrawer()" aria-label="Open Wishlist Drawer">
+          <i class="far fa-heart"></i>
+          <span class="badge" id="wishlist-badge">0</span>
+        </button>
+
+        <!-- Cart Drawer Trigger -->
+        <button class="nav-icon-btn" onclick="app.openCartDrawer()" aria-label="Open Cart Drawer">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Mock Login Button -->
+        <a href="#/contact" class="nav-icon-btn" aria-label="Client Login Portal">
+          <i class="far fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Page Content Container -->
+  <main id="app-content"></main>
+
+  <!-- Footer Layout -->
+  <footer>
+    <div class="container footer-grid">
+      <!-- About / Intro Column -->
+      <div class="footer-about">
+        <a href="#/home" class="footer-logo">AJ <span>Cosmetics</span></a>
+        <p>A global organic beauty house formulating clean, non-toxic, high-performance skincare and cosmetic rituals since 2018.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Column -->
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#/home">Home</a></li>
+          <li><a href="#/shop">Shop The Boutique</a></li>
+          <li><a href="#/about">Our Story</a></li>
+          <li><a href="#/contact">Connect with Us</a></li>
+          <li><a href="#/contact">Client Login</a></li>
+        </ul>
+      </div>
+
+      <!-- Category Links Column -->
+      <div class="footer-column">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="#/shop" onclick="app.setCategoryFilter('Lipsticks')">Lipsticks</a></li>
+          <li><a href="#/shop" onclick="app.setCategoryFilter('Foundations')">Foundations</a></li>
+          <li><a href="#/shop" onclick="app.setCategoryFilter('Serums')">Active Serums</a></li>
+          <li><a href="#/shop" onclick="app.setCategoryFilter('Moisturizers')">Moisturizers</a></li>
+          <li><a href="#/shop" onclick="app.setCategoryFilter('Makeup Kit')">Makeup Sets</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info Column -->
+      <div class="footer-column footer-contact">
+        <h3>Contact Info</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 742 Luxury Avenue, Suite 100, New York, NY 10021</p>
+        <p><i class="fas fa-phone-alt"></i> +1 (800) 555-0199</p>
+        <p><i class="fas fa-envelope"></i> concierge@ajcosmetics.com</p>
+        <p><i class="fas fa-clock"></i> Mon-Sat: 10:00 AM - 8:00 PM</p>
+      </div>
+    </div>
+
+    <!-- Legal & Copyright Info Bar -->
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AJ Cosmetics. All Rights Reserved. Crafted with Organic Ethics.</p>
+      <div class="footer-bottom-links">
+        <a href="#/contact">Privacy Policy</a>
+        <a href="#/contact">Terms & Conditions</a>
+        <a href="#/contact">Shipping Policy</a>
+        <a href="#/contact">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sliding Cart Drawer Overlay -->
+  <div class="drawer-overlay" id="cart-drawer-overlay" onclick="if(event.target===this) app.closeCartDrawer()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Shopping Bag</h2>
+        <button class="drawer-close" onclick="app.closeCartDrawer()" aria-label="Close Shopping Bag"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="drawer-content" id="cart-drawer-content">
+        <!-- Filled Dynamically -->
+      </div>
+      <div class="drawer-footer" id="cart-drawer-footer">
+        <!-- Filled Dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sliding Wishlist Drawer Overlay -->
+  <div class="drawer-overlay" id="wishlist-drawer-overlay" onclick="if(event.target===this) app.closeWishlistDrawer()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Wishlist</h2>
+        <button class="drawer-close" onclick="app.closeWishlistDrawer()" aria-label="Close Wishlist"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="drawer-content" id="wishlist-drawer-content">
+        <!-- Filled Dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal Box -->
+  <div class="modal-overlay" id="quickview-modal">
+    <div class="modal-container">
+      <button class="modal-close" onclick="app.closeQuickView()" aria-label="Close Preview Modal"><i class="fas fa-times"></i></button>
+      <div class="modal-body" id="quickview-modal-body">
+        <!-- Filled Dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Alerts Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Back-to-Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Core JavaScript Assets -->
+  <script src="js/products.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
